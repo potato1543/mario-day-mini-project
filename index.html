@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mario Password Strength Checker</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#87CEEB;
+text-align:center;
+padding-top:60px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+width:90%;
+font-size:16px;
+margin-top:10px;
+}
+
+#strength{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+#marioStatus{
+font-size:40px;
+margin-top:10px;
+}
+
+.weak{color:red;}
+.medium{color:orange;}
+.strong{color:green;}
+.super{color:purple;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🍄 Mario Password Checker</h2>
+
+<p>Enter your password</p>
+
+<input type="password" id="password" placeholder="Type password...">
+
+<div id="strength"></div>
+
+<div id="marioStatus"></div>
+
+</div>
+
+<script>
+
+let password = document.getElementById("password")
+let strengthText = document.getElementById("strength")
+let marioStatus = document.getElementById("marioStatus")
+
+password.addEventListener("input", checkStrength)
+
+function checkStrength(){
+
+let val = password.value
+let score = 0
+
+if(val.length > 6) score++
+if(/[A-Z]/.test(val)) score++
+if(/[0-9]/.test(val)) score++
+if(/[^A-Za-z0-9]/.test(val)) score++
+if(val.length > 12) score++
+
+if(score <=1){
+
+strengthText.innerHTML="Weak Password"
+strengthText.className="weak"
+
+marioStatus.innerHTML="👾 Goomba defeated you"
+
+}
+
+else if(score==2){
+
+strengthText.innerHTML="Okay Password"
+strengthText.className="medium"
+
+marioStatus.innerHTML="🐢 Koopa Level"
+
+}
+
+else if(score==3){
+
+strengthText.innerHTML="Strong Password"
+strengthText.className="strong"
+
+marioStatus.innerHTML="🍄 Super Mario"
+
+}
+
+else{
+
+strengthText.innerHTML="Legendary Password!"
+strengthText.className="super"
+
+marioStatus.innerHTML="⭐ STAR POWER"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
